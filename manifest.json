@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "CrystalSelf",
+  "version": "1.0.0",
+  "description": "Twitch chat via a local CrystalSelf bridge (WebSocket)",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://*.twitch.tv/*",
+    "https://id.twitch.tv/*",
+    "http://127.0.0.1/*",
+    "ws://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.twitch.tv/*", "wss://irc-ws.chat.twitch.tv/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CrystalSelf"
+  },
+  
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "crystalself@extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://*.twitch.tv wss://irc-ws.chat.twitch.tv http://127.0.0.1:3847 ws://127.0.0.1:3847"
+  }
+}

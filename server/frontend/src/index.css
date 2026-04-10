@@ -1,0 +1,26 @@
+:root {
+  --bg: #0e0e10;
+  --surface: #18181b;
+  --border: #2d2d35;
+  --text: #efeff1;
+  --muted: #adadb8;
+  --accent: #9147ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
